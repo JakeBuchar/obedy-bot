@@ -35,6 +35,7 @@ from scrapers.generic_html import fetch_generic_menu
 from scrapers.katolak import fetch_katolak_menu
 from scrapers.lamusica import fetch_lamusica_menu
 from scrapers.laventola import fetch_laventola_menu
+from scrapers.menicka import fetch_menicka_menu
 from scrapers.menubot import fetch_menubot_menu
 from scrapers.nasidlisti import fetch_nasidlisti_menu
 from scrapers.prague import StaleMenuError
@@ -83,6 +84,8 @@ def scrape_all(restaurants: list[dict]) -> list[dict]:
             adapter = r["adapter"]
             if adapter == "menubot":
                 entry["menu"] = fetch_menubot_menu(r["menubot_hash"], lang=r.get("lang", "_a"))
+            elif adapter == "menicka":
+                entry["menu"] = fetch_menicka_menu(r["menicka_url"])
             elif adapter == "html":
                 entry["menu"] = fetch_generic_menu(
                     r["url"],

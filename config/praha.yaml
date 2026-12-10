@@ -25,6 +25,10 @@
 #   Pizzeria La Ventola lunch menu at laventola.cz/#menu. Dedupes the
 #   widget's duplicated tab markup so each dish appears once.
 #
+# adapter: menicka
+#   Meníčka.cz weekly menu widget. Set "menicka_url" to the iframe URL;
+#   only the current day in Europe/Prague is included.
+#
 # image_selector (optional, "html" adapter only)
 #   When the daily menu is published purely as a photo (no text markup to
 #   scrape), the "html" adapter auto-detects the menu photo on every run by
@@ -84,6 +88,12 @@ restaurants:
     adapter: "menubot"
     menubot_hash: "sia484626412569856654"
     logo_url: "https://cdn.myshoptet.com/usr/www.siarestaurant.cz/user/logos/sialogo.svg"
+
+  - name: "La Republica"
+    url: "https://www.larepublica.cz/poledni-menu/"
+    adapter: "menicka"
+    menicka_url: "https://www.menicka.cz/api/iframe/?id=3801"
+    logo_url: "https://www.larepublica.cz/wp-content/uploads/LaRep-logo-piktogram.webp"
 
   - name: "Masaryčka Restaurace"
     url: "https://www.masaryckarestaurace.cz/"

@@ -39,7 +39,12 @@ vyhledejte `menubot.cz/app/users/`. Hash je část za `/users/` a před
     menubot_hash: "xxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-**Pokud restaurace menubot.cz nepoužívá**, použijte obecný HTML adaptér a
+**Pokud restaurace používá Meníčka.cz** (např. La Republica), použijte
+adaptér `menicka`. Do `menicka_url` dejte adresu widgetu z atributu `src`
+iframe (`https://www.menicka.cz/api/iframe/?id=…`). `url` zůstává odkazem
+na web restaurace. Adaptér z týdenní nabídky vybere jen aktuální den.
+
+**Pokud má restaurace menu přímo ve svém HTML**, použijte obecný HTML adaptér a
 najděte CSS selektor obalující jednu položku menu (přes DevTools → Inspect):
 
 ```yaml
